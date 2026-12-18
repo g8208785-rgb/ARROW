@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><meta name="description" content="ARROW — Indian stock market research dashboard">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>ARROW — Indian Market AI</title>
+<style>
+:root{--bg:#07111f;--panel:#101d2e;--panel2:#15243a;--line:#233650;--muted:#91a3b9;--text:#f2f6fc;--green:#20c997;--red:#ff667a;--blue:#65a9ff;--gold:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#081426,#07111f 45%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px max(18px,calc((100% - 1150px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#091525e8;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:22px;letter-spacing:2px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#20c997,#65a9ff);display:grid;place-items:center;color:#07111f;font-weight:900}
+.status{font-size:11px;color:var(--gold);border:1px solid #6a552c;padding:6px 9px;border-radius:99px}
+main{max-width:1150px;margin:auto;padding:22px 18px 60px}.sub{color:var(--muted);font-size:13px}.hero{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:8px 0 20px}.hero h1{font-size:28px;margin:0 0 5px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:linear-gradient(145deg,var(--panel),#0d1929);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.metric{font-size:23px;font-weight:750;margin:8px 0 2px}.label{color:var(--muted);font-size:12px}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:14px}.section-title{font-size:16px;font-weight:700;margin:0 0 13px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn,select,input{background:#0a1727;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}.btn{cursor:pointer}.btn.primary{background:#20c997;color:#07111f;border:0;font-weight:750}.btn:active{transform:scale(.98)}.watch{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.watch:last-child{border:0}.ticker{font-weight:700}.tiny{font-size:11px;color:var(--muted)}.chartbox{height:390px;overflow:hidden;border-radius:12px;background:#0a1727}.chartbox iframe{width:100%;height:100%;border:0}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formrow label{font-size:12px;color:var(--muted)}.formrow input{width:100%;margin-top:5px}.signal{padding:13px;border-radius:12px;background:#0a1727;border:1px solid var(--line);margin-top:12px}.signal strong{font-size:18px}.foot{margin-top:18px;color:var(--muted);font-size:11px;line-height:1.55}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{padding:8px 12px;border-radius:9px;background:#0a1727;border:1px solid var(--line);color:var(--muted);cursor:pointer}.tab.active{color:var(--text);border-color:var(--blue);background:#142842}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.chartbox{height:340px}header{padding:14px 18px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">A</div> ARROW</div><div class="status">● RESEARCH MODE · FREE</div></header>
+<main>
+ <div class="hero"><div><h1>Indian Market Dashboard</h1><div class="sub">NSE · BSE · Intraday research · Long-term research</div></div><button class="btn" id="installBtn" hidden>Install ARROW</button></div>
+ <div class="grid">
+  <div class="card"><div class="label">NIFTY 50</div><div class="metric">Open chart ↗</div><div class="tiny">Market index</div></div>
+  <div class="card"><div class="label">SENSEX</div><div class="metric">Open chart ↗</div><div class="tiny">Market index</div></div>
+  <div class="card"><div class="label">WATCHLIST</div><div class="metric" id="watchCount">5</div><div class="tiny">Saved locally on this device</div></div>
+  <div class="card"><div class="label">AI ENGINE</div><div class="metric gold">Research</div><div class="tiny">No guaranteed predictions</div></div>
+ </div>
+ <div class="layout">
+  <section class="card">
+   <div class="section-title">Market chart</div>
+   <div class="toolbar"><select id="symbol"><option value="NSE:RELIANCE">RELIANCE</option><option value="NSE:TCS">TCS</option><option value="NSE:HDFCBANK">HDFC BANK</option><option value="NSE:ICICIBANK">ICICI BANK</option><option value="NSE:INFY">INFOSYS</option><option value="NSE:NIFTY">NIFTY 50</option></select><select id="interval"><option value="5">5 min</option><option value="15">15 min</option><option value="60">1 hour</option><option value="D" selected>1 day</option><option value="W">1 week</option></select></div>
+   <div class="chartbox"><iframe id="chart" title="TradingView market chart" src="https://www.tradingview.com/widgetembed/?frameElementId=tv_chart&symbol=NSE%3ARELIANCE&interval=D&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%230a1727&theme=dark&style=1&timezone=Asia%2FKolkata&withdateranges=1&hideideas=1&studies=%5B%5D"></iframe></div>
+   <div class="foot">Charts are supplied by TradingView. Market-data availability and delay depend on the provider and exchange. <a href="https://www.tradingview.com/widget-docs/" target="_blank" rel="noopener">Widget information</a>.</div>
+  </section>
+  <section class="card">
+   <div class="section-title">Watchlist</div>
+   <div id="watchlist"></div>
+   <div class="toolbar"><input id="newSymbol" placeholder="e.g. SBIN" maxlength="20" style="flex:1;min-width:100px"><button class="btn primary" id="addBtn">Add</button></div>
+   <div class="foot">Watchlist is stored on your device. Select a company to load its chart.</div>
+  </section>
+ </div>
+ <div class="layout">
+  <section class="card">
+   <div class="section-title">ARROW technical research tool</div>
+   <div class="sub">Enter observed values from a chart. This simple rule-based checklist is educational, not a trained predictive AI model.</div>
+   <div class="toolbar"><div class="tabs"><button class="tab active" data-mode="intraday">Intraday</button><button class="tab" data-mode="long">Long term</button></div></div>
+   <div class="formrow">
+    <label>Current price (₹)<input id="price" type="number" min="0" step=".01" placeholder="e.g. 1250"></label>
+    <label>20-period moving average<input id="ma20" type="number" min="0" step=".01" placeholder="e.g. 1230"></label>
+    <label>50-period moving average<input id="ma50" type="number" min="0" step=".01" placeholder="e.g. 1210"></label>
+    <label>RSI (0–100)<input id="rsi" type="number" min="0" max="100" step=".1" placeholder="e.g. 56"></label>
+   </div>
+   <button class="btn primary" id="analyze" style="margin-top:12px;width:100%">Analyse values</button>
+   <div class="signal" id="signal"><div class="label">YOUR RESEARCH RESULT</div><div class="sub" style="margin-top:8px">Enter all four values and tap Analyse.</div></div>
+  </section>
+  <section class="card">
+   <div class="section-title">Position risk calculator</div>
+   <div class="sub">Calculate approximate quantity using your maximum planned loss.</div>
+   <div class="formrow" style="margin-top:12px">
+    <label>Entry price (₹)<input id="entry" type="number" min="0" step=".01" placeholder="1000"></label>
+    <label>Stop-loss price (₹)<input id="stop" type="number" min="0" step=".01" placeholder="980"></label>
+    <label>Maximum risk (₹)<input id="risk" type="number" min="0" step="1" placeholder="500"></label>
+   </div>
+   <button class="btn primary" id="calc" style="margin-top:12px;width:100%">Calculate quantity</button>
+   <div class="signal" id="riskResult"><div class="label">POSITION SIZE</div><div class="sub" style="margin-top:8px">Enter values to calculate a theoretical quantity.</div></div>
+   <div class="foot">This excludes brokerage, taxes, slippage, gaps and liquidity risk. A stop-loss does not guarantee execution at that price.</div>
+  </section>
+ </div>
+
+ <div class="card" style="margin-top:14px">
+  <div class="section-title">Free historical data import</div>
+  <div class="sub">Upload an OHLCV CSV file you obtained from a data provider. ARROW processes it locally in your browser; no broker password or API key is needed.</div>
+  <div class="toolbar" style="margin-top:12px">
+   <input id="csvFile" type="file" accept=".csv,text/csv" style="flex:1;min-width:180px">
+   <button class="btn primary" id="loadCsv">Analyse CSV</button>
+  </div>
+  <div class="tiny">Expected columns: date/time, open, high, low, close, volume (header names may vary). Use historical data you are permitted to download and use.</div>
+  <div class="signal" id="csvResult"><div class="label">HISTORICAL DATA STATUS</div><div class="sub" style="margin-top:8px">No CSV loaded yet.</div></div>
+ </div>
+
+ <div class="card" style="margin-top:14px">
+  <div class="section-title">Next build stages</div>
+  <div class="watch"><div><b>Stage 1 · App foundation</b><div class="tiny">Responsive PWA, charts, watchlist, research calculator</div></div><span class="green">Ready</span></div>
+  <div class="watch"><div><b>Stage 2 · Verified data connection</b><div class="tiny">Connect a free broker/data API securely; no passwords in the app</div></div><span class="gold">Next</span></div>
+  <div class="watch"><div><b>Stage 3 · Backtested signal engine</b><div class="tiny">Historical tests, fees, drawdowns and out-of-sample validation</div></div><span class="tiny">Planned</span></div>
+  <div class="watch"><div><b>Stage 4 · Long-term company analysis</b><div class="tiny">Financial statements, valuation, growth and risk factors</div></div><span class="tiny">Planned</span></div>
+ </div>
+ <p class="foot">Important: ARROW is a research prototype, not a SEBI-registered investment adviser. It does not provide personalized investment advice or place trades. Signals are not verified predictions. Do not trade based only on this tool. Verify data, corporate actions and exchange information independently.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let symbols=JSON.parse(localStorage.getItem('arrow_watchlist')||'["RELIANCE","TCS","HDFCBANK","ICICIBANK","INFY"]');
+function render(){ $('watchCount').textContent=symbols.length; $('watchlist').innerHTML=''; symbols.forEach(s=>{let row=document.createElement('div');row.className='watch';let left=document.createElement('div');left.innerHTML='<div class="ticker"></div><div class="tiny">NSE · Open chart</div>';left.querySelector('.ticker').textContent=s;let actions=document.createElement('div');let open=document.createElement('button');open.className='btn';open.textContent='Chart';open.onclick=()=>selectSymbol(s);let del=document.createElement('button');del.className='btn';del.textContent='×';del.title='Remove';del.onclick=()=>{symbols=symbols.filter(x=>x!==s);save()};actions.append(open,del);row.append(left,actions);$('watchlist').append(row)})}
+function save(){localStorage.setItem('arrow_watchlist',JSON.stringify(symbols));render()}
+function selectSymbol(s){let v='NSE:'+s.toUpperCase().replace(/[^A-Z0-9&-]/g,'');$('symbol').value=[...$('symbol').options].some(o=>o.value===v)?v:v;updateChart();window.scrollTo({top:0,behavior:'smooth'})}
+$('addBtn').onclick=()=>{let s=$('newSymbol').value.trim().toUpperCase().replace(/[^A-Z0-9&-]/g,'');if(s&&!symbols.includes(s)){symbols.push(s);save();$('newSymbol').value=''}};
+function updateChart(){let sym=$('symbol').value,interval=$('interval').value;let url='https://www.tradingview.com/widgetembed/?frameElementId=tv_chart&symbol='+encodeURIComponent(sym)+'&interval='+encodeURIComponent(interval)+'&hidesidetoolbar=1&symboledit=1&saveimage=0&toolbarbg=%230a1727&theme=dark&style=1&timezone=Asia%2FKolkata&withdateranges=1&hideideas=1';$('chart').src=url}
+$('symbol').onchange=updateChart;$('interval').onchange=updateChart;render();
+let mode='intraday';document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b))});
+$('analyze').onclick=()=>{let p=+$('price').value,a=+$('ma20').value,b=+$('ma50').value,r=+$('rsi').value;let out=$('signal');if(!p||!a||!b||!$('rsi').value||r<0||r>100){out.innerHTML='<b class="gold">Missing or invalid values</b><div class="sub">Enter positive prices and an RSI from 0 to 100.</div>';return}
+let score=(p>a?1:-1)+(a>b?1:-1)+(r>50&&r<70?1:r<40?-1:0);let label=score>=2?'Bullish setup':score<=-2?'Bearish setup':'Mixed / wait';let cls=score>=2?'green':score<=-2?'red':'gold';let note=score>=2?'Price and moving-average alignment are positive; check volume, trend and nearby resistance.':score<=-2?'Trend alignment is weak; avoid assuming a reversal.':'Indicators are mixed or RSI is in a caution zone. Wait for confirmation.';out.innerHTML='<div class="label">'+mode.toUpperCase()+' CHECKLIST · NOT A FORECAST</div><strong class="'+cls+'">'+label+'</strong><div class="sub" style="margin-top:7px">'+note+'</div><div class="tiny" style="margin-top:8px">Rule score: '+score+'/3 · No probability or target is inferred.</div>'};
+$('calc').onclick=()=>{let e=+$('entry').value,s=+$('stop').value,r=+$('risk').value;let box=$('riskResult');if(!(e>0&&s>0&&r>0&&e!==s)){box.innerHTML='<b class="gold">Check your inputs</b><div class="sub">Enter positive entry, stop and risk values.</div>';return}let q=Math.floor(r/Math.abs(e-s));box.innerHTML='<div class="label">THEORETICAL POSITION SIZE</div><div class="metric">'+q.toLocaleString('en-IN')+' shares</div><div class="sub">Approx. planned loss: ₹'+(q*Math.abs(e-s)).toLocaleString('en-IN',{maximumFractionDigits:2})+'</div>'};
+
+$('loadCsv').onclick=async()=>{const file=$('csvFile').files[0],box=$('csvResult');if(!file){box.innerHTML='<b class="gold">Choose a CSV file first</b>';return}
+try{const raw=await file.text(),lines=raw.trim().split(/\r?\n/);if(lines.length<3)throw Error('The file needs a header and at least two candle rows.');
+const split=line=>line.split(',').map(x=>x.trim().replace(/^"|"$/g,''));
+const head=split(lines[0]).map(x=>x.toLowerCase().replace(/[^a-z0-9]/g,''));
+const find=names=>head.findIndex(h=>names.some(n=>h===n||h.includes(n)));
+const oi=find(['open']),hi=find(['high']),li=find(['low']),ci=find(['close']),vi=find(['volume','vol']),ti=find(['datetime','timestamp','date','time']);
+if([oi,hi,li,ci].some(i=>i<0))throw Error('Could not identify Open, High, Low and Close columns. Check your CSV headers.');
+let rows=[];for(let i=1;i<lines.length;i++){const c=split(lines[i]);const vals=[+c[oi],+c[hi],+c[li],+c[ci]];if(vals.every(Number.isFinite)&&vals.every(v=>v>0))rows.push({t:ti>=0?c[ti]:'Row '+i,o:vals[0],h:vals[1],l:vals[2],c:vals[3],v:vi>=0?(+c[vi]||0):0})}
+if(rows.length<2)throw Error('No valid OHLC candle rows found.');
+const closes=rows.map(x=>x.c),last=closes.at(-1),sma=n=>closes.length>=n?closes.slice(-n).reduce((a,b)=>a+b,0)/n:null;
+const gains=[],losses=[];for(let i=1;i<closes.length;i++){let d=closes[i]-closes[i-1];gains.push(Math.max(0,d));losses.push(Math.max(0,-d))}
+const period=Math.min(14,gains.length),ag=gains.slice(-period).reduce((a,b)=>a+b,0)/period,al=losses.slice(-period).reduce((a,b)=>a+b,0)/period,rsi=al===0?100:100-(100/(1+ag/al));
+const ma20=sma(20),ma50=sma(50),change=closes.length>1?(last/closes[0]-1)*100:0;
+let bias='Insufficient history for trend classification';if(ma20!==null&&ma50!==null)bias=last>ma20&&ma20>ma50?'Positive moving-average alignment':last<ma20&&ma20<ma50?'Negative moving-average alignment':'Mixed moving-average alignment';
+box.innerHTML='<div class="label">CSV ANALYSIS · HISTORICAL ONLY</div><div class="metric">₹'+last.toLocaleString('en-IN',{maximumFractionDigits:2})+'</div><div class="sub">Latest close · '+rows.at(-1).t+'</div><div class="watch"><span>Valid candles</span><b>'+rows.length+'</b></div><div class="watch"><span>Change across file</span><b class="'+(change>=0?'green':'red')+'">'+change.toFixed(2)+'%</b></div><div class="watch"><span>RSI (up to 14 periods)</span><b>'+rsi.toFixed(1)+'</b></div><div class="watch"><span>SMA 20</span><b>'+(ma20===null?'Need 20 candles':'₹'+ma20.toFixed(2))+'</b></div><div class="watch"><span>SMA 50</span><b>'+(ma50===null?'Need 50 candles':'₹'+ma50.toFixed(2))+'</b></div><div class="sub" style="margin-top:9px">'+bias+'</div><div class="tiny" style="margin-top:8px">This is descriptive technical analysis, not a prediction or trade recommendation. CSV values are not independently verified.</div>';
+}catch(e){box.innerHTML='<b class="gold">Could not analyse this CSV</b><div class="sub" style="margin-top:6px">'+e.message+'</div>'}};
+
+let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('installBtn').hidden=true}};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
