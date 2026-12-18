@@ -1,29 +1,45 @@
-# ARROW — Indian Stock Research PWA
+# ARROW — Stage 3 All-NSE Historical Scanner (Free)
 
-## What is included
-- Responsive web app that can be added to an Android home screen.
-- TradingView chart embed for NSE symbols and selectable intervals.
-- Device-local watchlist.
-- Educational moving-average/RSI checklist (not a predictive AI model).
-- Position-size risk calculator.
-- Basic offline app shell.
+ARROW is a browser-based research prototype. This stage adds a multi-stock historical CSV scanner. It does not connect to Groww, place orders, or provide guaranteed predictions.
 
-## Run locally
-Open `index.html` in a modern browser. For install/offline support, serve the folder over HTTPS or localhost (service workers do not run from ordinary `file://` URLs).
+## What's included
+- Responsive installable PWA dashboard and TradingView chart embed.
+- Local watchlist and position-risk calculator.
+- Single-stock OHLCV CSV analysis (SMA20, SMA50, RSI).
+- Multi-stock scanner: import one combined CSV with a `symbol` column, or select multiple per-stock CSV files whose filenames identify the symbols.
+- Technical flags: moving-average alignment, RSI, relative volume, and 20-candle breakout/breakdown checks.
+- All processing runs in the browser. CSV files are not uploaded to a server by this app.
 
-## Publish free
-1. Create a GitHub account and a new public repository named `arrow-stock-app`.
-2. Upload all files in this folder.
-3. In repository Settings → Pages, choose Deploy from a branch → `main` → `/ (root)`.
-4. Open the published HTTPS URL on Android Chrome → menu → Add to Home screen / Install app.
+## Multi-stock CSV format
+Preferred combined CSV header:
 
-## Data and limitations
-Charts are embedded from TradingView. Data availability, exchange coverage and delay are controlled by the provider. This prototype does not scrape NSE/BSE, does not contain an independent quote feed, does not store API keys, and does not execute trades.
-The technical checklist uses values entered by the user; it is not machine learning and has no validated predictive accuracy.
+`symbol,date,open,high,low,close,volume`
 
-## Next development step
-Choose a broker/data source you already have access to. Some broker APIs require an eligible trading account and their own credentials. Keep secrets on a backend, never in browser JavaScript. Add historical candles, transaction costs, backtesting, walk-forward validation and audit logs before treating any signal as useful.
+Example rows:
 
+`RELIANCE,2026-01-01,1200,1220,1190,1215,123456`
 
-## Stage 2 — Free-data path
-The app includes a local CSV import for historical OHLCV analysis. It calculates basic descriptive indicators in the browser. It does not connect to Groww's API because Groww's official Trading API currently requires a paid subscription (listed at ₹499/month plus taxes). TradingView remains an embedded chart source; it is not a guaranteed free machine-readable market-data API.
+`TCS,2026-01-01,3200,3220,3180,3210,45678`
+
+You can also select multiple individual files such as `RELIANCE.csv`, `TCS.csv`, etc. Each should have `date,open,high,low,close,volume` headers. Use daily candles for swing/long-term research. For intraday research, provide intraday candle CSVs instead; the scanner does not automatically convert timeframes.
+
+## Important data limitations
+- The scanner covers only symbols represented in the imported files. It does not download the full NSE universe or fetch live quotes.
+- To scan all NSE-listed stocks, obtain complete, current, legally usable historical data for the desired NSE universe and import it. Data availability and formats depend on the source.
+- Prefer at least 50 chronological candles per symbol. Use consistent date formats (ISO `YYYY-MM-DD` is recommended) and check for duplicates, missing rows, splits, bonuses and other corporate actions.
+- Technical flags are educational research indicators, not forecasts, recommendations or validated probabilities. The scanner is not a trained AI model and does not calculate company fundamentals.
+- Volume ratio compares the latest volume with the average of the last up to 20 rows (including the latest).
+- No backtest is included in this stage; backtesting with realistic fees, taxes, slippage and out-of-sample validation remains a later stage.
+
+## Publish update on GitHub Pages
+1. Open your GitHub repository `ARROW`.
+2. Choose **Add file → Upload files**.
+3. Upload the contents of the `arrow_stock_app` folder (the files themselves, including the updated `index.html` and this README), replacing existing files if prompted.
+4. Commit changes to `main`.
+5. Wait for GitHub Pages to redeploy, then refresh `https://g8208785-rgb.github.io/ARROW/`.
+
+## Install/update on Android
+Open the published HTTPS site in Chrome. If already installed, open the app and refresh after deployment. If the new scanner does not appear, close ARROW fully, open Chrome and reload the site. You may need to clear the site's cached data only if it still shows the old version.
+
+## Disclaimer
+ARROW is a personal research prototype, not a SEBI-registered investment adviser. It does not provide personalized investment advice or execute trades. Verify data independently and consider brokerage, taxes, liquidity, slippage, gaps and risk before making any investment decision.
